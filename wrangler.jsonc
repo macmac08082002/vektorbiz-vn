@@ -1,0 +1,14 @@
+{
+  "name": "vektorbiz-vn",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "biz.ecosy.pro",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "."
+  }
+}

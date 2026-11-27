@@ -1,0 +1,12 @@
+.git*
+.wrangler
+node_modules
+*.py
+*.pyc
+__pycache__
+verify_vektorbiz.py
+DEPLOY_PLAN.md
+README.md
+*.md
+wrangler.jsonc
+wrangler.toml

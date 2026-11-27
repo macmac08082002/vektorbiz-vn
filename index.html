@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VektorBiz VN v2.0 — Tra Cứu MST, Báo Giá VietQR & Studio Hợp Đồng B2B</title>
+  <meta name="description" content="Nền tảng FinTech & Legal-Tech B2B cho Freelancer, Agency và SME Việt Nam: Tra cứu mã số thuế trực tiếp từ CSDL Cục Thuế, xuất Báo giá A4, Hợp đồng Dịch vụ & Biên bản Nghiệm thu chuẩn BLDS 2015 tích hợp VietQR NAPAS 247.">
+  <meta name="keywords" content="tra cứu mã số thuế doanh nghiệp, tạo báo giá vietqr, mẫu hợp đồng dịch vụ b2b, biên bản nghiệm thu thanh lý hợp đồng, tạo mã qr ngân hàng napas 247, vektorbiz vn">
+  <link rel="canonical" href="https://biz.ecosy.pro/">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VektorBiz VN v2.0 — Tra Cứu MST, Báo Giá & Studio Hợp Đồng B2B">
+  <meta property="og:description" content="Trọn chuỗi B2B từ tra cứu MST Cục Thuế live đến Báo giá A4, Hợp đồng Dịch vụ, Biên bản Nghiệm thu và mã thanh toán VietQR NAPAS 247.">
+  <meta property="og:url" content="https://biz.ecosy.pro/">
+  <meta property="og:site_name" content="VektorBiz VN">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image" content="https://biz.ecosy.pro/og-image.png">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VektorBiz VN v2.0 — Studio Báo Giá & Hợp Đồng Dịch Vụ B2B">
+  <meta name="twitter:description" content="Tra cứu MST Cục Thuế live, tạo Báo giá A4, Hợp đồng Dịch vụ & Biên bản Nghiệm thu B2B gắn VietQR NAPAS 247.">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VektorBiz VN",
+    "softwareVersion": "2.0",
+    "operatingSystem": "All",
+    "applicationCategory": "BusinessApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "VND"
+    },
+    "description": "Nền tảng FinTech & Legal-Tech B2B Việt Nam: Tra cứu MST trực tiếp CSDL Cục Thuế, Studio Báo giá A4, Studio Hợp đồng Dịch vụ & Biên bản Nghiệm thu B2B chuẩn BLDS 2015 gắn VietQR NAPAS 247.",
+    "url": "https://biz.ecosy.pro/",
+    "featureList": [
+      "Tra cứu mã số thuế doanh nghiệp từ CSDL Cục Thuế live",
+      "Studio Báo giá A4 tích hợp mã thanh toán VietQR NAPAS 247",
+      "Studio Hợp đồng Dịch vụ & Biên bản Nghiệm thu B2B chuẩn BLDS 2015 và Luật Thương mại 2005",
+      "Tra cứu doanh nghiệp hàng loạt và xuất CSV chuẩn Excel UTF-8",
+      "Tạo mã VietQR NAPAS 247 cho cá nhân và cửa hàng"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20d%3D%22M9%2010L16%2023L23%2010%22%20stroke%3D%22%2310B981%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/svg%3E">
+</head>
+<body data-active-tab="tax">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar no-print">
+    <div class="nav-container">
+      <a href="#tax" class="brand" onclick="switchTab('tax'); return false;">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 6l7 13L19 6"></path>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title">
+            <span class="brand-text">VektorBiz</span>
+            <span class="brand-badge-vn">VN</span>
+            <span class="brand-version">v2.0</span>
+          </div>
+          <p class="brand-sub">FinTech &amp; Legal-Tech B2B Studio</p>
+        </div>
+      </a>
+
+      <div class="nav-trust-pills">
+        <div class="trust-chip">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>CSDL Cục Thuế VN</span>
+        </div>
+        <div class="trust-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-emerald"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>NAPAS 247 Live</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btnOpenProModal" class="btn-pro-nav" type="button" onclick="openProModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>
+          <span>Nâng cấp Pro (49k)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Wrapper -->
+  <main class="main-wrapper">
+    <!-- Hero Section -->
+    <header class="hero no-print">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>HỆ SINH THÁI B2B TỪ TRA CỨU PHÁP LÝ ĐẾN CHỐT THANH TOÁN</span>
+      </div>
+
+      <h1 class="hero-title">
+        Tra Cứu MST, Xuất Báo Giá &amp; <span class="accent-ink">Hợp Đồng B2B</span> Trong 10 Giây
+      </h1>
+      <p class="hero-desc">
+        Kết nối trực tiếp CSDL Cục Thuế qua <code class="mono-inline">api.vietqr.io</code>. Chuyển 1-chạm sang Báo giá A4, Hợp đồng Dịch vụ chuẩn BLDS 2015 và Biên bản Nghiệm thu gắn VietQR nhận tiền tự động.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-number tabular-nums">0.2s</div>
+            <div class="stat-label">Tra cứu MST Cục Thuế</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-number tabular-nums">BLDS 2015</div>
+            <div class="stat-label">Hợp đồng &amp; Nghiệm thu A4</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-number tabular-nums">50+ Bank</div>
+            <div class="stat-label">VietQR NAPAS 247 Live</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-number tabular-nums">Local-First</div>
+            <div class="stat-label">Không lưu dữ liệu nhạy cảm</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Segmented Tab Navigation -->
+    <div class="tabs-container no-print">
+      <div class="tabs-nav" role="tablist" aria-label="Công cụ VektorBiz VN">
+        <button class="tab-btn active" type="button" role="tab" data-tab="tax" onclick="switchTab('tax')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Tra cứu MST</span>
+          <span class="tab-badge free">Miễn phí</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="quote" onclick="switchTab('quote')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Báo giá VietQR A4</span>
+          <span class="tab-badge highlight">A4</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="contract" onclick="switchTab('contract')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M2 15h10"></path><path d="m5 12-3 3 3 3"></path></svg>
+          <span>Hợp đồng &amp; Nghiệm thu B2B</span>
+          <span class="tab-badge new">v2.0</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="batch" onclick="switchTab('batch')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Tra cứu Hàng loạt</span>
+          <span class="tab-badge pro">Pro</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="quickqr" onclick="switchTab('quickqr')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Tạo QR Cá nhân</span>
+          <span class="tab-badge free">Miễn phí</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: TRA CỨU DOANH NGHIỆP               -->
+    <!-- ========================================== -->
+    <section id="tab-tax" class="tab-content active">
+      <div class="surface-card main-card">
+        <div class="card-header">
+          <div class="header-left">
+            <div class="icon-bubble indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <div>
+              <h2 class="card-heading">Tra cứu Thông tin Pháp lý Doanh nghiệp</h2>
+              <p class="card-subheading">Truy vấn trực tiếp CSDL Cục Thuế Việt Nam và chèn 1-chạm vào Báo giá hoặc Hợp đồng B2B</p>
+            </div>
+          </div>
+          <span class="chip-badge success">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live VietQR API</span>
+          </span>
+        </div>
+
+        <div class="search-box-wrapper">
+          <div class="search-input-box">
+            <span class="search-prefix-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="text" id="taxInput" class="mono-input" placeholder="Nhập Mã số thuế 10 hoặc 13 chữ số (VD: 0100109106, 0300588569...)" maxlength="14" onkeydown="if(event.key==='Enter') lookupTaxCode()">
+            <div class="search-actions">
+              <span class="kbd-shortcut">Enter</span>
+              <button class="btn-primary-solid" type="button" onclick="lookupTaxCode()" id="btnSearchTax">
+                <span>Tra cứu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-pills-row">
+          <span class="pills-title">Doanh nghiệp mẫu:</span>
+          <button type="button" class="chip-btn" onclick="quickLookup('0100109106')">Viettel (0100109106)</button>
+          <button type="button" class="chip-btn" onclick="quickLookup('0300588569')">Vinamilk (0300588569)</button>
+          <button type="button" class="chip-btn" onclick="quickLookup('0101248141')">FPT Corp (0101248141)</button>
+          <button type="button" class="chip-btn" onclick="quickLookup('0101247158')">Vingroup (0101247158)</button>
+        </div>
+
+        <!-- Empty Initial Hint -->
+        <div id="taxEmpty" class="empty-state-box">
+          <div class="empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+          </div>
+          <p class="empty-title">Nhập Mã số thuế hoặc chọn doanh nghiệp mẫu để bắt đầu</p>
+          <p class="empty-desc">Dữ liệu chuẩn pháp lý sẽ đổ thẳng sang Báo giá A4, Hợp đồng Dịch vụ và Biên bản Nghiệm thu chỉ với 1 lần bấm.</p>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div id="taxLoading" class="loading-skeleton-card" style="display: none;">
+          <div class="skeleton-line lg"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+          </div>
+          <div class="skeleton-line md"></div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="taxResult" style="display: none;" class="company-result-card">
+          <div class="result-top">
+            <div class="company-identity">
+              <div class="company-avatar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+              </div>
+              <div class="min-w-0">
+                <h3 id="resName" class="company-legal-name"></h3>
+                <div class="company-badge-line">
+                  <span id="resStatus" class="status-pill active-status">NNT đang hoạt động</span>
+                  <span class="status-pill verified-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Đã xác thực Cục Thuế</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="info-cell">
+              <span class="info-label">MÃ SỐ THUẾ</span>
+              <div class="info-value-mono tabular-nums" id="resTaxId"></div>
+            </div>
+            <div class="info-cell" id="rowIntName">
+              <span class="info-label">TÊN GIAO DỊCH QUỐC TẾ</span>
+              <div class="info-value" id="resIntName"></div>
+            </div>
+            <div class="info-cell" id="rowShortName">
+              <span class="info-label">TÊN VIẾT TẮT</span>
+              <div class="info-value" id="resShortName"></div>
+            </div>
+            <div class="info-cell full-width">
+              <span class="info-label">ĐỊA CHỈ TRỤ SỞ ĐĂNG KÝ PHÁP LÝ</span>
+              <div class="info-value" id="resAddress"></div>
+            </div>
+          </div>
+
+          <div class="result-actions-bar">
+            <button type="button" class="btn-action-primary" onclick="copyVatFormat()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Sao chép HĐ VAT</span>
+            </button>
+            <button type="button" class="btn-action-secondary" onclick="applyToBuyer()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+              <span>Chèn Bên Mua (Báo giá)</span>
+            </button>
+            <button type="button" class="btn-action-secondary" onclick="applyToSeller()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>Đặt làm Bên Bán</span>
+            </button>
+            <button type="button" class="btn-action-emerald" onclick="applyToContractPartyA()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+              <span>Chèn vào Bên A (Hợp đồng)</span>
+            </button>
+            <button type="button" class="btn-action-emerald-outline" onclick="applyToContractPartyB()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+              <span>Chèn vào Bên B (Hợp đồng)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="taxError" style="display: none;" class="alert-box-error">
+          <div class="alert-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="alert-body">
+            <strong>Không tìm thấy thông tin doanh nghiệp</strong>
+            <p id="taxErrorDetail">Vui lòng kiểm tra lại Mã số thuế (10 hoặc 13 chữ số) hoặc thử truy vấn lại.</p>
+          </div>
+          <button type="button" class="btn-retry" id="btnRetryTax" onclick="lookupTaxCode()">Thử lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: STUDIO TẠO BÁO GIÁ & VIETQR A4      -->
+    <!-- ========================================== -->
+    <section id="tab-quote" class="tab-content">
+      <div class="studio-toolbar no-print">
+        <div class="toolbar-info">
+          <span class="toolbar-badge">STUDIO BÁO GIÁ A4</span>
+          <span class="toolbar-hint">Chỉnh sửa trực tiếp trên tờ A4 — VietQR tự cập nhật theo tổng tiền</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-toolbar btn-print" onclick="printActiveDocument('quote')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>In / Xuất PDF A4</span>
+          </button>
+          <button type="button" class="btn-toolbar btn-reset" onclick="resetQuote()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+            <span>Làm mới</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="a4-document-wrapper">
+        <div class="a4-document-sheet" id="quoteCard">
+          <div class="doc-header">
+            <div class="doc-brand">
+              <div class="doc-logo-badge">VBZ</div>
+              <div>
+                <h2 class="doc-title">BÁO GIÁ &amp; YÊU CẦU THANH TOÁN</h2>
+                <p class="doc-subtitle">Biểu mẫu B2B tích hợp mã thanh toán VietQR NAPAS 247</p>
+              </div>
+            </div>
+            <div class="doc-meta-card">
+              <div class="meta-row">
+                <span class="meta-lbl">SỐ PHIẾU:</span>
+                <span class="meta-val highlight tabular-nums" id="quoteCode">VBZ-2026-0891</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-lbl">NGÀY LẬP:</span>
+                <span class="meta-val tabular-nums" id="quoteDate">2026-11-28</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-lbl">HIỆU LỰC:</span>
+                <span class="meta-val">15 ngày</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="parties-grid">
+            <div class="party-box seller">
+              <div class="party-header">
+                <span class="party-tag tag-seller">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path></svg>
+                  <span>ĐƠN VỊ CUNG CẤP (BÊN BÁN)</span>
+                </span>
+              </div>
+              <div class="form-group-doc">
+                <label for="sellerName">Tên đơn vị / Cá nhân:</label>
+                <input type="text" id="sellerName" value="CÔNG TY CỔ PHẦN CÔNG NGHỆ VEKTORZERO" oninput="updateLiveQR()">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="sellerTax">Mã số thuế / CCCD:</label>
+                  <input type="text" id="sellerTax" class="mono-input" value="0109887766">
+                </div>
+                <div>
+                  <label for="sellerPhone">Số điện thoại:</label>
+                  <input type="text" id="sellerPhone" class="mono-input" value="0988.123.456">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="sellerAddress">Địa chỉ:</label>
+                <input type="text" id="sellerAddress" value="Tòa nhà Vektor, Cầu Giấy, Hà Nội">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="sellerBank">Ngân hàng nhận tiền:</label>
+                  <select id="sellerBank" onchange="updateLiveQR()">
+                    <option value="MB" selected>MBBank - Ngân hàng Quân Đội</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sellerAccount">Số tài khoản:</label>
+                  <input type="text" id="sellerAccount" class="mono-input" value="0363936912" oninput="updateLiveQR()">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="sellerAccName">Tên chủ tài khoản (Không dấu):</label>
+                <input type="text" id="sellerAccName" value="VEKTORZERO LABS" oninput="updateLiveQR()">
+              </div>
+            </div>
+
+            <div class="party-box buyer">
+              <div class="party-header">
+                <span class="party-tag tag-buyer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  <span>KHÁCH HÀNG (BÊN MUA)</span>
+                </span>
+              </div>
+              <div class="form-group-doc">
+                <label for="buyerName">Tên khách hàng / Đơn vị:</label>
+                <input type="text" id="buyerName" value="TẬP ĐOÀN CÔNG NGHIỆP - VIỄN THÔNG QUÂN ĐỘI">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="buyerTax">Mã số thuế (nếu có):</label>
+                  <input type="text" id="buyerTax" class="mono-input" value="0100109106">
+                </div>
+                <div>
+                  <label for="buyerPhone">Điện thoại liên hệ:</label>
+                  <input type="text" id="buyerPhone" class="mono-input" value="024.6255.6789">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="buyerAddress">Địa chỉ xuất hóa đơn:</label>
+                <input type="text" id="buyerAddress" value="Số 1, Phố Trần Hữu Dực, Phường Mỹ Đình 2, Quận Nam Từ Liêm, TP Hà Nội">
+              </div>
+              <div class="form-group-doc">
+                <label for="paymentMemo">Nội dung chuyển khoản thanh toán:</label>
+                <input type="text" id="paymentMemo" class="mono-input" value="TT BAO GIA VBZ0891" oninput="updateLiveQR()">
+              </div>
+            </div>
+          </div>
+
+          <div class="items-section">
+            <div class="items-header">
+              <h4 class="items-title">CHI TIẾT HẠNG MỤC SẢN PHẨM / DỊCH VỤ</h4>
+            </div>
+
+            <div class="table-responsive">
+              <table class="invoice-table" id="itemsTable">
+                <thead>
+                  <tr>
+                    <th class="col-stt">STT</th>
+                    <th>Mô tả Hàng hóa / Dịch vụ</th>
+                    <th class="col-unit">ĐVT</th>
+                    <th class="col-qty">SL</th>
+                    <th class="col-price">Đơn giá (VND)</th>
+                    <th class="col-total">Thành tiền (VND)</th>
+                    <th class="no-print col-del"></th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody">
+                  <tr>
+                    <td class="text-center font-semibold tabular-nums">1</td>
+                    <td><input type="text" value="Gói Dịch Vụ Micro-SaaS VektorBiz Pro (30 Ngày)" oninput="recalcInvoice()"></td>
+                    <td><input type="text" value="Gói" class="text-center" oninput="recalcInvoice()"></td>
+                    <td><input type="number" value="1" min="1" class="text-center tabular-nums" oninput="recalcInvoice()"></td>
+                    <td><input type="number" value="49000" step="1000" class="text-right mono-input tabular-nums" oninput="recalcInvoice()"></td>
+                    <td class="text-right font-bold tabular-nums item-total">49.000 đ</td>
+                    <td class="no-print text-center">
+                      <button type="button" class="btn-del-row" onclick="deleteRow(this)" title="Xóa dòng" aria-label="Xóa dòng">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="no-print add-row-wrap">
+              <button type="button" class="btn-add-item" onclick="addItemRow()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Thêm dòng hạng mục</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-summary-grid">
+            <div class="vietqr-box">
+              <div class="vietqr-top-bar">
+                <span class="vietqr-logo-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span>NAPAS 247 VIETQR</span>
+                </span>
+                <span class="vietqr-status-pill">Quét bằng mọi ứng dụng ngân hàng</span>
+              </div>
+              <div class="vietqr-img-wrapper">
+                <img id="liveQrImg" src="https://img.vietqr.io/image/MB-0363936912-compact2.png?amount=49000&addInfo=TT%20BAO%20GIA%20VBZ0891" alt="VietQR Thanh Toán Live">
+              </div>
+              <div class="vietqr-meta">
+                <div class="meta-item">
+                  <span class="m-lbl">Ngân hàng:</span>
+                  <span class="m-val mono-text tabular-nums" id="metaBank">MB (0363936912)</span>
+                </div>
+                <div class="meta-item">
+                  <span class="m-lbl">Chủ tài khoản:</span>
+                  <span class="m-val" id="metaAccName">VEKTORZERO LABS</span>
+                </div>
+                <div class="meta-item highlight">
+                  <span class="m-lbl">Số tiền:</span>
+                  <span class="m-val price-val tabular-nums" id="metaAmount">49.000 đ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="invoice-total-card">
+              <div class="total-line">
+                <span class="t-label">Tạm tính (chưa VAT):</span>
+                <span id="subTotalText" class="t-value tabular-nums">49.000 đ</span>
+              </div>
+              <div class="total-line vat-line">
+                <div class="vat-select-wrap">
+                  <span class="t-label">Thuế GTGT (VAT):</span>
+                  <select id="vatRate" class="vat-select" onchange="recalcInvoice()">
+                    <option value="0" selected>0%</option>
+                    <option value="5">5%</option>
+                    <option value="8">8%</option>
+                    <option value="10">10%</option>
+                  </select>
+                </div>
+                <span id="vatAmountText" class="t-value tabular-nums">0 đ</span>
+              </div>
+              <div class="total-line final">
+                <span class="t-label">TỔNG CỘNG THANH TOÁN:</span>
+                <span id="grandTotalText" class="t-value-grand tabular-nums">49.000 đ</span>
+              </div>
+              <div class="total-words">
+                <span class="words-lbl">Số tiền bằng chữ:</span>
+                <span id="amountInWords" class="words-val">Bốn mươi chín nghìn đồng chẵn.</span>
+              </div>
+
+              <div class="signatures-row">
+                <div class="sig-box">
+                  <p class="sig-title">ĐẠI DIỆN BÊN MUA</p>
+                  <p class="sig-sub">(Ký, ghi rõ họ tên)</p>
+                  <div class="sig-space"></div>
+                </div>
+                <div class="sig-box">
+                  <p class="sig-title">ĐẠI DIỆN BÊN BÁN</p>
+                  <p class="sig-sub">(Ký, đóng dấu)</p>
+                  <div class="sig-space"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="free-watermark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13L19 6"></path></svg>
+            <span>Tạo bởi VektorBiz VN (biz.ecosy.pro) — Nâng cấp gói Pro để xóa watermark trên Báo giá &amp; Hợp đồng A4.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: STUDIO HỢP ĐỒNG & NGHIỆM THU B2B    -->
+    <!-- ========================================== -->
+    <section id="tab-contract" class="tab-content">
+      <!-- Top Studio Action Bar -->
+      <div class="studio-toolbar contract-toolbar no-print">
+        <div class="mode-switcher" role="group" aria-label="Chế độ văn bản pháp lý">
+          <button type="button" id="btnModeService" class="mode-btn active" onclick="setContractMode('service')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>1. Hợp đồng Dịch vụ B2B</span>
+          </button>
+          <button type="button" id="btnModeAcceptance" class="mode-btn" onclick="setContractMode('acceptance')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            <span>2. Biên bản Nghiệm thu &amp; Thanh lý</span>
+          </button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn-toolbar btn-subtle" onclick="savePartyBProfile()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            <span>Lưu hồ sơ Bên B mặc định</span>
+          </button>
+          <button type="button" class="btn-toolbar btn-subtle" onclick="exportContractJson()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Lưu nháp JSON</span>
+          </button>
+          <button type="button" class="btn-toolbar btn-subtle" onclick="triggerImportContractJson()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>Tải nháp JSON</span>
+          </button>
+          <input type="file" id="contractJsonInput" accept=".json,application/json" style="display: none;" onchange="handleImportContractJson(event)">
+          <button type="button" class="btn-toolbar btn-print" onclick="printActiveDocument('contract')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>In / Xuất PDF A4</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Smart Payment & Clause Config Strip -->
+      <div class="contract-config-bar no-print">
+        <div class="config-field">
+          <label for="contractSchedule">Lịch thanh toán:</label>
+          <select id="contractSchedule" onchange="recalcContract()">
+            <option value="2" selected>2 đợt (Tạm ứng + Tất toán)</option>
+            <option value="1">1 đợt (Thanh toán 100%)</option>
+          </select>
+        </div>
+        <div class="config-field" id="contractDepositPctWrap">
+          <label for="contractDepositPct">Tỷ lệ tạm ứng Đợt 1 (%):</label>
+          <input type="number" id="contractDepositPct" class="mono-input tabular-nums" value="50" min="1" max="99" step="5" oninput="recalcContract()">
+        </div>
+        <div class="config-field">
+          <label for="contractQrMode">Hiển thị VietQR trên A4:</label>
+          <select id="contractQrMode" onchange="recalcContract(true)">
+            <option value="deposit" selected>Đợt 1 — Tạm ứng</option>
+            <option value="final">Đợt 2 — Tất toán</option>
+            <option value="full">Toàn bộ 100% giá trị</option>
+            <option value="none">Ẩn khung VietQR</option>
+          </select>
+        </div>
+        <div class="config-field">
+          <label for="contractDurationDays">Tiến độ bàn giao (ngày):</label>
+          <input type="number" id="contractDurationDays" class="mono-input tabular-nums" value="15" min="1" max="365" oninput="syncContractClauses()">
+        </div>
+        <div class="config-field">
+          <label for="contractReviewDays">Thời hạn nghiệm thu (ngày):</label>
+          <input type="number" id="contractReviewDays" class="mono-input tabular-nums" value="5" min="1" max="30" oninput="syncContractClauses()">
+        </div>
+      </div>
+
+      <!-- Real A4 Legal Document -->
+      <div class="a4-document-wrapper">
+        <article class="a4-document-sheet legal-sheet mode-service" id="contractSheet">
+          <!-- Quốc hiệu & Tiêu ngữ chuẩn văn bản hành chính Việt Nam -->
+          <div class="vn-national-header">
+            <div class="vn-republic">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="vn-motto">Độc lập - Tự do - Hạnh phúc</div>
+            <div class="vn-motto-rule" aria-hidden="true"></div>
+          </div>
+
+          <!-- Document Title Block: Mode 1 (Hợp đồng Dịch vụ) -->
+          <div class="legal-doc-heading only-service">
+            <h2 class="legal-main-title">HỢP ĐỒNG DỊCH VỤ</h2>
+            <div class="legal-number-line">
+              <span>Số:</span>
+              <input type="text" id="contractCode" class="inline-legal-input mono-input tabular-nums" value="HD-2026-4082" oninput="syncContractClauses()">
+            </div>
+            <div class="legal-basis-list">
+              <p>- Căn cứ Bộ luật Dân sự số 91/2015/QH13 được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam thông qua ngày 24/11/2015;</p>
+              <p>- Căn cứ Luật Thương mại số 36/2005/QH11 được Quốc hội thông qua ngày 14/06/2005 và các văn bản hướng dẫn thi hành;</p>
+              <p>- Căn cứ nhu cầu và năng lực cung cấp dịch vụ thực tế của các bên.</p>
+            </div>
+          </div>
+
+          <!-- Document Title Block: Mode 2 (Biên bản Nghiệm thu & Thanh lý) -->
+          <div class="legal-doc-heading only-acceptance">
+            <h2 class="legal-main-title">BIÊN BẢN NGHIỆM THU VÀ THANH LÝ HỢP ĐỒNG</h2>
+            <div class="legal-number-line">
+              <span>Số biên bản:</span>
+              <span id="acceptanceCode" class="mono-text font-bold tabular-nums">BBNT-HD-2026-4082</span>
+            </div>
+            <div class="legal-basis-list">
+              <p>- Căn cứ Bộ luật Dân sự số 91/2015/QH13 và Luật Thương mại số 36/2005/QH11;</p>
+              <p>- Căn cứ Hợp đồng dịch vụ số <strong id="refContractCode" class="mono-text tabular-nums">HD-2026-4082</strong> ký ngày <strong id="refContractDate" class="tabular-nums">28/11/2026</strong> giữa Bên A và Bên B;</p>
+              <p>- Căn cứ kết quả bàn giao, kiểm tra và nghiệm thu sản phẩm dịch vụ thực tế.</p>
+            </div>
+          </div>
+
+          <!-- Date & Location Bar -->
+          <div class="legal-date-place-bar">
+            <div class="date-place-item">
+              <label for="contractDate">Ngày lập văn bản:</label>
+              <input type="date" id="contractDate" class="mono-input tabular-nums" onchange="syncContractClauses()">
+            </div>
+            <div class="date-place-item">
+              <label for="contractPlace">Địa điểm ký kết:</label>
+              <input type="text" id="contractPlace" value="TP. Hồ Chí Minh" oninput="syncContractClauses()">
+            </div>
+            <div class="date-place-item only-acceptance">
+              <label for="acceptanceDate">Ngày nghiệm thu thực tế:</label>
+              <input type="date" id="acceptanceDate" class="mono-input tabular-nums" onchange="syncContractClauses()">
+            </div>
+          </div>
+
+          <p class="legal-intro-lead">Chúng tôi gồm các bên dưới đây thống nhất ký kết văn bản này với đầy đủ tư cách pháp lý:</p>
+
+          <!-- Parties A & B -->
+          <div class="parties-grid legal-parties">
+            <!-- Bên A -->
+            <div class="party-box legal-party-a">
+              <div class="party-header">
+                <span class="party-tag tag-buyer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path></svg>
+                  <span>BÊN A — BÊN THUÊ DỊCH VỤ</span>
+                </span>
+              </div>
+              <div class="form-group-doc">
+                <label for="partyAName">Tên tổ chức / Cá nhân:</label>
+                <input type="text" id="partyAName" value="TẬP ĐOÀN CÔNG NGHIỆP - VIỄN THÔNG QUÂN ĐỘI" oninput="syncContractClauses()">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="partyATax">Mã số thuế / CCCD:</label>
+                  <input type="text" id="partyATax" class="mono-input tabular-nums" value="0100109106">
+                </div>
+                <div>
+                  <label for="partyAPhone">Số điện thoại:</label>
+                  <input type="text" id="partyAPhone" class="mono-input tabular-nums" value="024.6255.6789">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="partyAAddress">Địa chỉ trụ sở:</label>
+                <input type="text" id="partyAAddress" value="Số 1, Phố Trần Hữu Dực, Phường Mỹ Đình 2, Quận Nam Từ Liêm, TP Hà Nội">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="partyARep">Người đại diện:</label>
+                  <input type="text" id="partyARep" value="Nguyễn Văn An" oninput="syncContractClauses()">
+                </div>
+                <div>
+                  <label for="partyATitle">Chức vụ:</label>
+                  <input type="text" id="partyATitle" value="Giám đốc">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bên B -->
+            <div class="party-box legal-party-b">
+              <div class="party-header">
+                <span class="party-tag tag-seller">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  <span>BÊN B — BÊN CUNG CẤP DỊCH VỤ</span>
+                </span>
+              </div>
+              <div class="form-group-doc">
+                <label for="partyBName">Tên tổ chức / Cá nhân:</label>
+                <input type="text" id="partyBName" value="CÔNG TY CỔ PHẦN CÔNG NGHỆ VEKTORZERO" oninput="syncContractClauses()">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="partyBTax">Mã số thuế / CCCD:</label>
+                  <input type="text" id="partyBTax" class="mono-input tabular-nums" value="0109887766">
+                </div>
+                <div>
+                  <label for="partyBPhone">Số điện thoại:</label>
+                  <input type="text" id="partyBPhone" class="mono-input tabular-nums" value="0988.123.456">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="partyBAddress">Địa chỉ trụ sở:</label>
+                <input type="text" id="partyBAddress" value="Tòa nhà Vektor, Quận Cầu Giấy, TP Hà Nội">
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="partyBRep">Người đại diện:</label>
+                  <input type="text" id="partyBRep" value="Trần Minh Quân" oninput="syncContractClauses()">
+                </div>
+                <div>
+                  <label for="partyBTitle">Chức vụ:</label>
+                  <input type="text" id="partyBTitle" value="Giám đốc Điều hành">
+                </div>
+              </div>
+              <div class="form-row-doc">
+                <div>
+                  <label for="partyBBank">Ngân hàng nhận TT:</label>
+                  <select id="partyBBank" onchange="recalcContract()">
+                    <option value="MB" selected>MBBank - Ngân hàng Quân Đội</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="partyBAccount">Số tài khoản Bên B:</label>
+                  <input type="text" id="partyBAccount" class="mono-input tabular-nums" value="0363936912" oninput="recalcContract()">
+                </div>
+              </div>
+              <div class="form-group-doc">
+                <label for="partyBAccName">Chủ tài khoản (Không dấu):</label>
+                <input type="text" id="partyBAccName" value="VEKTORZERO LABS" oninput="recalcContract()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Scope & Deliverables Table (Shared across Service Contract & Acceptance Minutes) -->
+          <div class="items-section legal-table-section">
+            <div class="items-header">
+              <h4 class="items-title only-service">PHẠM VI CÔNG VIỆC, SẢN PHẨM BÀN GIAO &amp; GIÁ TRỊ HỢP ĐỒNG</h4>
+              <h4 class="items-title only-acceptance">DANH MỤC HẠNG MỤC ĐÃ BÀN GIAO &amp; XÁC NHẬN NGHIỆM THU</h4>
+            </div>
+
+            <div class="table-responsive">
+              <table class="invoice-table" id="contractItemsTable">
+                <thead>
+                  <tr>
+                    <th class="col-stt">STT</th>
+                    <th>Hạng mục công việc &amp; Sản phẩm bàn giao (Deliverables)</th>
+                    <th class="col-unit">ĐVT</th>
+                    <th class="col-qty">SL</th>
+                    <th class="col-price">Đơn giá (VND)</th>
+                    <th class="col-total">Thành tiền (VND)</th>
+                    <th class="no-print col-del"></th>
+                  </tr>
+                </thead>
+                <tbody id="contractItemsBody">
+                  <tr>
+                    <td class="text-center font-semibold tabular-nums">1</td>
+                    <td><input type="text" value="Thiết kế kiến trúc hệ thống &amp; giao diện Web App B2B chuẩn Responsive" oninput="recalcContract()"></td>
+                    <td><input type="text" value="Gói" class="text-center" oninput="recalcContract()"></td>
+                    <td><input type="number" value="1" min="1" class="text-center tabular-nums" oninput="recalcContract()"></td>
+                    <td><input type="number" value="12000000" step="100000" class="text-right mono-input tabular-nums" oninput="recalcContract()"></td>
+                    <td class="text-right font-bold tabular-nums contract-item-total">12.000.000 đ</td>
+                    <td class="no-print text-center">
+                      <button type="button" class="btn-del-row" onclick="deleteContractItemRow(this)" title="Xóa dòng" aria-label="Xóa dòng">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-center font-semibold tabular-nums">2</td>
+                    <td><input type="text" value="Triển khai hạ tầng Cloud, tích hợp API thanh toán &amp; bàn giao tài liệu vận hành" oninput="recalcContract()"></td>
+                    <td><input type="text" value="Gói" class="text-center" oninput="recalcContract()"></td>
+                    <td><input type="number" value="1" min="1" class="text-center tabular-nums" oninput="recalcContract()"></td>
+                    <td><input type="number" value="8000000" step="100000" class="text-right mono-input tabular-nums" oninput="recalcContract()"></td>
+                    <td class="text-right font-bold tabular-nums contract-item-total">8.000.000 đ</td>
+                    <td class="no-print text-center">
+                      <button type="button" class="btn-del-row" onclick="deleteContractItemRow(this)" title="Xóa dòng" aria-label="Xóa dòng">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="no-print add-row-wrap">
+              <button type="button" class="btn-add-item" onclick="addContractItemRow()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Thêm hạng mục bàn giao</span>
+              </button>
+            </div>
+
+            <!-- Totals & Installment Summary -->
+            <div class="contract-financial-box">
+              <div class="fin-left">
+                <div class="total-line">
+                  <span class="t-label">Giá trị dịch vụ trước thuế (chưa VAT):</span>
+                  <span id="contractSubTotal" class="t-value tabular-nums">20.000.000 đ</span>
+                </div>
+                <div class="total-line vat-line">
+                  <div class="vat-select-wrap">
+                    <span class="t-label">Thuế GTGT (VAT):</span>
+                    <select id="contractVatRate" class="vat-select" onchange="recalcContract()">
+                      <option value="0">0%</option>
+                      <option value="5">5%</option>
+                      <option value="8" selected>8%</option>
+                      <option value="10">10%</option>
+                    </select>
+                  </div>
+                  <span id="contractVatAmount" class="t-value tabular-nums">1.600.000 đ</span>
+                </div>
+                <div class="total-line final">
+                  <span class="t-label">TỔNG GIÁ TRỊ HỢP ĐỒNG:</span>
+                  <span id="contractGrandTotal" class="t-value-grand tabular-nums">21.600.000 đ</span>
+                </div>
+                <div class="total-words">
+                  <span class="words-lbl">Bằng chữ:</span>
+                  <span id="contractAmountWords" class="words-val">Hai mươi mốt triệu sáu trăm nghìn đồng chẵn.</span>
+                </div>
+              </div>
+
+              <div class="fin-right" id="contractScheduleSummary">
+                <!-- Dynamically filled with 1-tranche or 2-tranche exact integer breakdown -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 1 Legal Clauses: Điều 1 – Điều 7 -->
+          <div class="legal-clauses only-service" id="serviceContractClauses">
+            <div class="clause-block">
+              <h4>ĐIỀU 1. PHẠM VI CÔNG VIỆC VÀ SẢN PHẨM BÀN GIAO</h4>
+              <p>1.1. Bên B đồng ý thực hiện cung cấp dịch vụ và bàn giao đầy đủ các hạng mục sản phẩm nêu tại Bảng Phạm vi công việc phía trên cho Bên A.</p>
+              <p>1.2. Mọi yêu cầu phát sinh nằm ngoài phạm vi đã liệt kê tại Hợp đồng này phải được hai bên thống nhất bằng Phụ lục Hợp đồng hoặc văn bản xác nhận chi phí, tiến độ bổ sung trước khi triển khai.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 2. TIẾN ĐỘ THỰC HIỆN VÀ TIÊU CHÍ NGHIỆM THU</h4>
+              <p>2.1. Thời hạn thực hiện dự kiến là <strong id="clauseDurationText" class="tabular-nums">15 ngày làm việc</strong> kể từ ngày hai bên ký kết Hợp đồng và Bên B nhận được khoản thanh toán Đợt 1 (nếu có) cùng đầy đủ tài liệu đầu vào từ Bên A.</p>
+              <p>2.2. Trong vòng <strong id="clauseReviewText" class="tabular-nums">05 ngày làm việc</strong> kể từ ngày Bên B gửi thông báo bàn giao, Bên A có trách nhiệm kiểm tra và ký Biên bản Nghiệm thu hoặc gửi văn bản phản hồi danh sách điểm cần hiệu chỉnh (nếu có). Quá thời hạn trên mà Bên A không có phản hồi bằng văn bản thì sản phẩm mặc nhiên được coi là đã đạt tiêu chuẩn nghiệm thu.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG VÀ PHƯƠNG THỨC THANH TOÁN</h4>
+              <p id="clausePaymentSummary">3.1. Tổng giá trị Hợp đồng là <strong>21.600.000 đ</strong> (Bằng chữ: <em>Hai mươi mốt triệu sáu trăm nghìn đồng chẵn.</em>).</p>
+              <p id="clauseInstallmentDetail">3.2. Lịch thanh toán chia làm 02 đợt: Đợt 1 tạm ứng 50% (10.800.000 đ) ngay khi ký Hợp đồng; Đợt 2 tất toán 50% (10.800.000 đ) trong vòng 03 ngày làm việc sau khi hai bên ký Biên bản Nghiệm thu.</p>
+              <p id="clauseBankDetail">3.3. Hình thức thanh toán: Chuyển khoản ngân hàng (hoặc quét mã VietQR NAPAS 247 đính kèm) vào tài khoản của Bên B tại ngân hàng MB, số tài khoản 0363936912, chủ tài khoản VEKTORZERO LABS.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 4. QUYỀN SỞ HỮU TRÍ TUỆ (IP TRANSFER)</h4>
+              <p>4.1. Bên B cam kết các sản phẩm bàn giao không xâm phạm quyền sở hữu trí tuệ hợp pháp của bất kỳ bên thứ ba nào.</p>
+              <p>4.2. Toàn bộ quyền sở hữu và quyền khai thác thương mại đối với sản phẩm bàn giao theo Hợp đồng này chỉ chính thức được chuyển giao cho Bên A sau khi Bên A hoàn tất thanh toán 100% giá trị Hợp đồng cho Bên B.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 5. BẢO MẬT THÔNG TIN (NDA)</h4>
+              <p>5.1. Hai bên cam kết bảo mật tuyệt đối mọi thông tin kinh doanh, tài liệu kỹ thuật, dữ liệu khách hàng, mã nguồn và giá trị thương mại phát sinh trong quá trình thực hiện Hợp đồng.</p>
+              <p>5.2. Nghĩa vụ bảo mật này tiếp tục có hiệu lực trong thời hạn 24 tháng kể từ ngày Hợp đồng được thanh lý hoặc chấm dứt, trừ trường hợp phải cung cấp theo yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 6. PHẠT VI PHẠM VÀ SỰ KIỆN BẤT KHẢ KHÁNG</h4>
+              <p>6.1. Trường hợp một bên vi phạm nghĩa vụ thanh toán hoặc tiến độ bàn giao mà không có lý do bất khả kháng, bên vi phạm chịu mức phạt vi phạm theo thỏa thuận nhưng không vượt quá 8% giá trị phần nghĩa vụ Hợp đồng bị vi phạm theo quy định tại Điều 301 Luật Thương mại năm 2005.</p>
+              <p>6.2. Các sự kiện bất khả kháng (thiên tai, dịch bệnh, sự cố hạ tầng mạng diện rộng, thay đổi chính sách pháp luật đột xuất) xảy ra ngoài tầm kiểm soát hợp lý của các bên sẽ được miễn trừ trách nhiệm phạt chậm tiến độ trong thời gian sự kiện diễn ra, với điều kiện bên bị ảnh hưởng thông báo cho bên kia trong vòng 48 giờ.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 7. GIẢI QUYẾT TRANH CHẤP VÀ HIỆU LỰC HỢP ĐỒNG</h4>
+              <p>7.1. Mọi tranh chấp phát sinh liên quan đến Hợp đồng sẽ được ưu tiên giải quyết thông qua thương lượng, hòa giải trên tinh thần thiện chí. Trường hợp không đạt được thỏa thuận sau 30 ngày, một trong hai bên có quyền đưa vụ việc ra Tòa án nhân dân có thẩm quyền tại Việt Nam giải quyết theo pháp luật hiện hành.</p>
+              <p>7.2. Hợp đồng này có hiệu lực kể từ ngày ký, được lập thành 02 (hai) bản tiếng Việt có giá trị pháp lý như nhau, mỗi bên giữ 01 (một) bản làm căn cứ thực hiện.</p>
+            </div>
+          </div>
+
+          <!-- Mode 2 Acceptance Clauses: Biên bản Nghiệm thu & Thanh lý -->
+          <div class="legal-clauses only-acceptance" id="acceptanceClauses">
+            <div class="clause-block">
+              <h4>ĐIỀU 1. XÁC NHẬN HOÀN THÀNH KHỐI LƯỢNG VÀ CHẤT LƯỢNG BÀN GIAO</h4>
+              <p>1.1. Hai bên thống nhất xác nhận Bên B đã hoàn thành và bàn giao đầy đủ 100% các hạng mục công việc, sản phẩm dịch vụ nêu tại Bảng danh mục phía trên theo đúng phạm vi của Hợp đồng số <strong id="accRefCodeInline" class="mono-text tabular-nums">HD-2026-4082</strong>.</p>
+              <p>1.2. Bên A đã kiểm tra thực tế, đồng ý nghiệm thu toàn bộ kết quả công việc và xác nhận không có bất kỳ khiếu nại nào về chất lượng hoặc tiến độ bàn giao tại thời điểm ký Biên bản này.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 2. XÁC NHẬN GIÁ TRỊ QUYẾT TOÁN VÀ SỐ TIỀN CÒN LẠI PHẢI THANH TOÁN</h4>
+              <p id="accFinancialSummary">2.1. Tổng giá trị quyết toán Hợp đồng (đã bao gồm thuế GTGT nếu có): <strong>21.600.000 đ</strong>.</p>
+              <p id="accRemainingSummary">2.2. Số tiền Bên A đã tạm ứng Đợt 1: <strong>10.800.000 đ</strong>. Số tiền còn lại Bên A có nghĩa vụ tất toán cho Bên B: <strong>10.800.000 đ</strong> (Bằng chữ: <em>Mười triệu tám trăm nghìn đồng chẵn.</em>).</p>
+              <p id="accBankSummary">2.3. Bên A thực hiện chuyển khoản thanh toán số tiền còn lại vào tài khoản Bên B theo thông tin ngân hàng và mã VietQR NAPAS 247 đính kèm bên dưới trong vòng 03 ngày làm việc kể từ ngày ký Biên bản.</p>
+            </div>
+
+            <div class="clause-block">
+              <h4>ĐIỀU 3. THANH LÝ HỢP ĐỒNG VÀ CHUYỂN GIAO QUYỀN SỞ HỮU</h4>
+              <p>3.1. Ngay sau khi Bên B nhận đủ 100% số tiền tất toán nêu tại Điều 2, Hợp đồng dịch vụ nói trên mặc nhiên được thanh lý hoàn toàn, mọi quyền sở hữu trí tuệ đối với sản phẩm bàn giao chính thức chuyển giao cho Bên A và hai bên chấm dứt mọi quyền, nghĩa vụ tài chính liên quan (trừ nghĩa vụ bảo mật thông tin NDA).</p>
+              <p>3.2. Biên bản được lập thành 02 (hai) bản có giá trị pháp lý như nhau, mỗi bên giữ 01 (một) bản để làm căn cứ thanh toán và lưu trữ chứng từ kế toán.</p>
+            </div>
+          </div>
+
+          <!-- Integrated Live VietQR Block on Legal A4 Document -->
+          <div class="contract-vietqr-panel" id="contractQrPanel">
+            <div class="contract-qr-left">
+              <div class="vietqr-top-bar compact">
+                <span class="vietqr-logo-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span id="contractQrBadge">VIETQR THANH TOÁN ĐỢT 1 (TẠM ỨNG)</span>
+                </span>
+              </div>
+              <h4 class="cqr-heading" id="contractQrTitle">Quét mã VietQR để chuyển khoản đúng số tiền &amp; nội dung</h4>
+              <p class="cqr-sub" id="contractQrSubtitle">Hỗ trợ tất cả ứng dụng Ngân hàng Việt Nam qua mạng lưới NAPAS 247.</p>
+              <div class="cqr-meta-grid">
+                <div class="cqr-meta-row">
+                  <span class="m-lbl">Ngân hàng thụ hưởng:</span>
+                  <span class="m-val font-semibold" id="contractQrBank">MB</span>
+                </div>
+                <div class="cqr-meta-row">
+                  <span class="m-lbl">Số tài khoản Bên B:</span>
+                  <span class="m-val mono-text font-bold tabular-nums" id="contractQrAcc">0363936912</span>
+                </div>
+                <div class="cqr-meta-row">
+                  <span class="m-lbl">Chủ tài khoản:</span>
+                  <span class="m-val font-semibold" id="contractQrAccName">VEKTORZERO LABS</span>
+                </div>
+                <div class="cqr-meta-row">
+                  <span class="m-lbl">Số tiền đợt thanh toán:</span>
+                  <span class="m-val price-val tabular-nums" id="contractQrAmount">10.800.000 đ</span>
+                </div>
+                <div class="cqr-meta-row">
+                  <span class="m-lbl">Nội dung chuyển khoản:</span>
+                  <span class="m-val mono-text font-bold" id="contractQrMemo">TAM UNG HD20264082</span>
+                </div>
+              </div>
+            </div>
+            <div class="contract-qr-right">
+              <div class="contract-qr-frame">
+                <img id="contractQrImg" src="https://img.vietqr.io/image/MB-0363936912-compact2.png?amount=10800000&addInfo=TAM%20UNG%20HD20264082&accountName=VEKTORZERO%20LABS" alt="Mã VietQR Thanh toán Hợp đồng B2B">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Legal Signatures -->
+          <div class="signatures-row legal-signatures">
+            <div class="sig-box">
+              <p class="sig-title">ĐẠI DIỆN BÊN A</p>
+              <p class="sig-sub">(Ký, ghi rõ họ tên và đóng dấu)</p>
+              <div class="sig-space"></div>
+              <p class="sig-rep-name" id="sigPartyARep">Nguyễn Văn An</p>
+            </div>
+            <div class="sig-box">
+              <p class="sig-title">ĐẠI DIỆN BÊN B</p>
+              <p class="sig-sub">(Ký, ghi rõ họ tên và đóng dấu)</p>
+              <div class="sig-space"></div>
+              <p class="sig-rep-name" id="sigPartyBRep">Trần Minh Quân</p>
+            </div>
+          </div>
+
+          <div class="free-watermark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13L19 6"></path></svg>
+            <span>Văn bản B2B tạo từ VektorBiz VN (biz.ecosy.pro) — Nâng cấp gói Pro để xóa watermark khi in PDF A4.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: TRA CỨU HÀNG LOẠT & XUẤT CSV       -->
+    <!-- ========================================== -->
+    <section id="tab-batch" class="tab-content">
+      <div class="surface-card main-card">
+        <div class="card-header">
+          <div class="header-left">
+            <div class="icon-bubble amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <div>
+              <h2 class="card-heading">Tra cứu Doanh nghiệp Hàng loạt &amp; Xuất CSV Excel</h2>
+              <p class="card-subheading">Truy vấn nhiều mã số thuế cùng lúc và xuất bảng dữ liệu UTF-8 chuẩn kế toán</p>
+            </div>
+          </div>
+          <button type="button" class="btn-pro-badge" onclick="openProModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>
+            <span>Tính năng Pro</span>
+          </button>
+        </div>
+
+        <p class="section-notice">
+          Dán danh sách Mã số thuế (mỗi dòng một MST hoặc sao chép cột từ Excel). Bản miễn phí hỗ trợ tối đa <strong>3 MST/lần</strong>; gói Pro mở khóa tới <strong>100 MST/lần</strong>.
+        </p>
+
+        <div class="batch-input-wrapper">
+          <textarea id="batchInput" class="batch-textarea mono-input" placeholder="Dán danh sách MST tại đây (mỗi dòng một MST):&#10;0100109106&#10;0300588569&#10;0101248141"></textarea>
+        </div>
+
+        <div class="batch-toolbar">
+          <button type="button" class="btn-primary-solid" onclick="runBatchLookup()" id="btnRunBatch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Bắt đầu tra cứu hàng loạt</span>
+          </button>
+          <button type="button" class="btn-secondary-solid" onclick="exportBatchCSV()" id="btnExportCSV">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Xuất CSV chuẩn Excel</span>
+          </button>
+          <button type="button" class="btn-ghost-action" onclick="clearBatch()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span>Xóa danh sách</span>
+          </button>
+        </div>
+
+        <div class="batch-stats-row" id="batchStats" style="display: none;">
+          <div class="batch-stat-card">
+            <span class="stat-title">TỔNG SỐ MST</span>
+            <span class="stat-val tabular-nums" id="statTotal">0</span>
+          </div>
+          <div class="batch-stat-card success">
+            <span class="stat-title">THÀNH CÔNG</span>
+            <span class="stat-val success tabular-nums" id="statSuccess">0</span>
+          </div>
+          <div class="batch-stat-card fail">
+            <span class="stat-title">KHÔNG TÌM THẤY / LỖI</span>
+            <span class="stat-val danger tabular-nums" id="statFailed">0</span>
+          </div>
+        </div>
+
+        <div class="table-responsive batch-table-wrap">
+          <table class="invoice-table batch-table" id="batchTable">
+            <thead>
+              <tr>
+                <th class="col-stt">STT</th>
+                <th style="width: 145px;">Mã số thuế</th>
+                <th>Tên Doanh nghiệp</th>
+                <th style="width: 170px;">Trạng thái</th>
+                <th>Địa chỉ trụ sở</th>
+              </tr>
+            </thead>
+            <tbody id="batchBody">
+              <tr>
+                <td colspan="5" class="empty-table-state">
+                  Chưa có dữ liệu tra cứu hàng loạt. Nhập danh sách MST phía trên và bấm "Bắt đầu tra cứu hàng loạt".
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: TẠO QR VIETQR CÁ NHÂN / SHOP        -->
+    <!-- ========================================== -->
+    <section id="tab-quickqr" class="tab-content">
+      <div class="surface-card main-card">
+        <div class="card-header">
+          <div class="header-left">
+            <div class="icon-bubble emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <div>
+              <h2 class="card-heading">Tạo Mã VietQR Cá Nhân &amp; Cửa Hàng</h2>
+              <p class="card-subheading">Tạo mã thanh toán NAPAS 247 chuẩn quốc gia và bảng Standee để bàn miễn phí</p>
+            </div>
+          </div>
+          <span class="chip-badge success">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>NAPAS 247 Chuẩn Quốc Gia</span>
+          </span>
+        </div>
+
+        <div class="quickqr-layout">
+          <div class="quickqr-form-col">
+            <div class="form-group-doc">
+              <label for="quickBank">Ngân hàng thụ hưởng: <span class="req-star">*</span></label>
+              <select id="quickBank" class="styled-select" onchange="generateQuickQr()"></select>
+            </div>
+
+            <div class="form-group-doc">
+              <label for="quickAccount">Số tài khoản ngân hàng: <span class="req-star">*</span></label>
+              <input type="text" id="quickAccount" class="mono-input tabular-nums" placeholder="Nhập số tài khoản (VD: 0363936912)" value="0363936912" oninput="generateQuickQr()">
+            </div>
+
+            <div class="form-group-doc">
+              <label for="quickAccName">Tên chủ tài khoản: <span class="opt-label">(Tùy chọn, không dấu)</span></label>
+              <input type="text" id="quickAccName" placeholder="VD: NGUYEN VAN A" oninput="generateQuickQr()">
+            </div>
+
+            <div class="form-row-doc">
+              <div>
+                <label for="quickAmount">Số tiền nhận (VND): <span class="opt-label">(Tùy chọn)</span></label>
+                <input type="number" id="quickAmount" class="mono-input tabular-nums" placeholder="VD: 50000" step="1000" oninput="generateQuickQr()">
+              </div>
+              <div>
+                <label for="quickTemplate">Mẫu hiển thị VietQR:</label>
+                <select id="quickTemplate" class="styled-select" onchange="generateQuickQr()">
+                  <option value="compact2" selected>Compact 2 (Chuẩn sắc nét)</option>
+                  <option value="compact">Compact 1 (Tối giản)</option>
+                  <option value="qr_only">Chỉ Mã QR (Không khung)</option>
+                  <option value="print">Bản In Để Bàn (Standee)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-doc">
+              <label for="quickMemo">Nội dung chuyển khoản: <span class="opt-label">(Tùy chọn)</span></label>
+              <input type="text" id="quickMemo" class="mono-input" placeholder="VD: CHUYEN TIEN CA PHE" oninput="generateQuickQr()">
+            </div>
+
+            <div class="quick-amounts-wrap">
+              <span class="qa-title">Gợi ý số tiền nhanh:</span>
+              <div class="qa-chips-row">
+                <button type="button" class="chip-btn tabular-nums" onclick="setQuickAmount(20000)">20.000 đ</button>
+                <button type="button" class="chip-btn tabular-nums" onclick="setQuickAmount(50000)">50.000 đ</button>
+                <button type="button" class="chip-btn tabular-nums" onclick="setQuickAmount(100000)">100.000 đ</button>
+                <button type="button" class="chip-btn tabular-nums" onclick="setQuickAmount(200000)">200.000 đ</button>
+                <button type="button" class="chip-btn tabular-nums" onclick="setQuickAmount(500000)">500.000 đ</button>
+                <button type="button" class="chip-btn reset-chip" onclick="setQuickAmount(0)">Xóa tiền</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quickqr-preview-col">
+            <div class="standee-wrapper" id="quickQrStandeeCard">
+              <div class="standee-top-bar">
+                <span class="standee-tag">QUÉT MÃ CHUYỂN NHANH 24/7</span>
+                <span class="standee-sub-tag">Hỗ trợ mọi ứng dụng Ngân hàng &amp; Ví điện tử</span>
+              </div>
+
+              <div class="standee-qr-box">
+                <img id="quickQrImg" class="standee-qr-image" src="https://img.vietqr.io/image/MB-0363936912-compact2.png" alt="Mã VietQR Cá Nhân / Cửa Hàng">
+              </div>
+
+              <div class="standee-meta-box">
+                <div class="standee-meta-line">
+                  <span class="sm-label">Ngân hàng:</span>
+                  <span class="sm-value font-bold" id="quickDisplayBank">MBBank</span>
+                </div>
+                <div class="standee-meta-line">
+                  <span class="sm-label">Số tài khoản:</span>
+                  <span class="sm-value-mono font-bold tabular-nums" id="quickDisplayAcc">0363936912</span>
+                </div>
+                <div class="standee-meta-line" id="quickDisplayNameRow" style="display: none;">
+                  <span class="sm-label">Chủ TK:</span>
+                  <span class="sm-value font-bold" id="quickDisplayName"></span>
+                </div>
+                <div class="standee-meta-line" id="quickDisplayAmountRow" style="display: none;">
+                  <span class="sm-label">Số tiền:</span>
+                  <span class="sm-value-price tabular-nums" id="quickDisplayAmount"></span>
+                </div>
+                <div class="standee-meta-line" id="quickDisplayMemoRow" style="display: none;">
+                  <span class="sm-label">Lời nhắn:</span>
+                  <span class="sm-value-mono" id="quickDisplayMemo"></span>
+                </div>
+              </div>
+
+              <div class="standee-viral-footer">
+                Tạo miễn phí tại <strong>VektorBiz VN</strong> &bull; biz.ecosy.pro
+              </div>
+            </div>
+
+            <div class="standee-actions-bar">
+              <button type="button" class="btn-primary-solid" onclick="downloadQuickQrImage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Tải Ảnh QR</span>
+              </button>
+              <button type="button" class="btn-secondary-solid" onclick="printQuickQrStandee()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                <span>In Bảng Để Bàn (Standee)</span>
+              </button>
+              <button type="button" class="btn-ghost-action" onclick="copyQuickQrLink()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span>Sao chép Link QR</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL NÂNG CẤP PRO (MBBANK 0363936912)     -->
+  <!-- ========================================== -->
+  <div class="modal-overlay no-print" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" onclick="closeProModal()" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>
+          <span>VEKTORBIZ PRO LICENSE</span>
+        </div>
+        <h3 class="modal-title" id="proModalTitle">Nâng Cấp Gói VektorBiz Pro</h3>
+        <p class="modal-subtitle">Xóa watermark trên Báo giá &amp; Hợp đồng/Biên bản A4 &bull; Tra cứu tới 100 MST/lần &bull; Xuất CSV chuẩn Excel</p>
+      </div>
+
+      <ul class="pro-benefits-list">
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Xóa hoàn toàn watermark trên Báo giá A4, Hợp đồng Dịch vụ &amp; Biên bản Nghiệm thu B2B</span>
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Tra cứu hàng loạt tới 100 MST/lần trực tiếp từ CSDL Cục Thuế</span>
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Xuất file CSV chuẩn Excel UTF-8 không lỗi phông tiếng Việt cho kế toán</span>
+        </li>
+      </ul>
+
+      <div class="plan-picker">
+        <div class="plan-card active" id="planMonth" onclick="selectPlan('month', 49000)">
+          <div class="plan-popular-tag">Phổ biến nhất</div>
+          <h4 class="plan-name">Gói Pro 30 Ngày</h4>
+          <div class="plan-price tabular-nums">49.000 <span class="curr">đ</span></div>
+          <p class="plan-desc">Phù hợp Freelancer &amp; Kế toán B2B</p>
+        </div>
+        <div class="plan-card" id="planLife" onclick="selectPlan('life', 99000)">
+          <div class="plan-popular-tag gold">Tiết kiệm 80%</div>
+          <h4 class="plan-name">Gói Trọn Đời</h4>
+          <div class="plan-price tabular-nums">99.000 <span class="curr">đ</span></div>
+          <p class="plan-desc">Thanh toán 1 lần, không phí gia hạn</p>
+        </div>
+      </div>
+
+      <div class="payment-qr-card">
+        <div class="qr-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>QUÉT MÃ VIETQR MBBANK ĐỂ THANH TOÁN</span>
+        </div>
+
+        <div class="qr-img-box">
+          <img id="proModalQr" class="payment-qr-img" src="https://img.vietqr.io/image/MB-0363936912-compact2.png?amount=49000&addInfo=VEKTORBIZ%20PRO%20VBZ8901" alt="Mã VietQR Nâng cấp Pro">
+        </div>
+
+        <table class="payment-details-table">
+          <tr>
+            <td class="lbl">Ngân hàng:</td>
+            <td class="val-bold">MBBank (Ngân hàng Quân Đội)</td>
+          </tr>
+          <tr>
+            <td class="lbl">Số tài khoản:</td>
+            <td>
+              <div class="copy-val">
+                <span id="payAccNum" class="mono-text font-bold tabular-nums">0363936912</span>
+                <button type="button" class="btn-copy-chip" onclick="copyText('0363936912', 'số tài khoản MBBank')">Copy</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="lbl">Chủ tài khoản:</td>
+            <td class="val-bold">Xác thực tự động qua NAPAS 247</td>
+          </tr>
+          <tr>
+            <td class="lbl">Số tiền:</td>
+            <td>
+              <div class="copy-val">
+                <span id="payAmountText" class="mono-text font-bold price-highlight tabular-nums">49.000 đ</span>
+                <button type="button" class="btn-copy-chip" onclick="copyAmount()">Copy</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="lbl">Nội dung CK:</td>
+            <td>
+              <div class="copy-val">
+                <span id="payMemoText" class="mono-text font-bold memo-highlight">VEKTORBIZ PRO VBZ8901</span>
+                <button type="button" class="btn-copy-chip" onclick="copyPayMemo()">Copy</button>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <div class="qr-instruction-box">
+          <p>1. Mở ứng dụng ngân hàng bất kỳ, quét mã VietQR để điền tự động đúng số tiền và nội dung chuyển khoản.</p>
+          <p>2. Gửi ảnh biên lai cho Telegram hỗ trợ <strong>@cdudu_bot</strong> để nhận mã Pro Key xác thực chữ ký ngay lập tức.</p>
+        </div>
+      </div>
+
+      <div class="key-activation-box">
+        <label class="key-label" for="proKeyInput">Đã có mã Pro Key? Nhập mã xác thực để mở khóa ngay:</label>
+        <div class="key-input-row">
+          <input type="text" id="proKeyInput" class="mono-input" placeholder="VD: VBZ-PRO-XXXX-CCCC">
+          <button type="button" class="btn-activate-key" onclick="activateProKey()">Kích hoạt</button>
+        </div>
+        <p class="key-support-text">
+          Hỗ trợ cấp key &amp; xuất hóa đơn: Telegram <strong>@cdudu_bot</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer no-print">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <span class="f-logo" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13L19 6"></path></svg>
+          </span>
+          <span class="f-name">VektorBiz VN</span>
+        </div>
+        <p class="f-desc">Nền tảng B2B FinTech &amp; Legal-Tech phát triển bởi VektorZero Labs / Ecosy Studio &copy; 2026.</p>
+      </div>
+      <div class="footer-right">
+        <div class="tech-badge">Hạ tầng: <strong>Cloudflare Edge</strong></div>
+        <div class="tech-badge">Cổng NAPAS: <strong>MBBank 0363936912</strong></div>
+        <div class="tech-badge">Pháp lý: <strong>BLDS 2015 / LTM 2005</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

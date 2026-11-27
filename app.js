@@ -335,10 +335,34 @@ function selectPlan(planType, amount) {
   updateProModalContent();
 }
 
+function buildProReceiptTemplate(orderCode, planType, amount) {
+  const planName = planType === 'life' ? 'VektorBiz Pro Trọn Đời' : 'VektorBiz Pro 30 Ngày';
+  const memo = `VEKTORBIZ PRO ${orderCode}`;
+  return [
+    'XÁC NHẬN THANH TOÁN VEKTORBIZ VN PRO',
+    `- Mã đơn / Nội dung CK: ${memo}`,
+    `- Gói dịch vụ: ${planName}`,
+    `- Số tiền đã chuyển: ${formatVnd(amount)}`,
+    '- Tài khoản nhận: MBBank 0363936912',
+    '- Email nhận Pro Key: (điền email của bạn nếu khác email gửi)',
+    '',
+    'Đính kèm ảnh chụp biên lai chuyển khoản để được cấp Pro Key ngay.'
+  ].join('\n');
+}
+
+function buildProReceiptMailto(orderCode, planType, amount) {
+  const planName = planType === 'life' ? 'Gói Trọn Đời' : 'Gói 30 Ngày';
+  const memo = `VEKTORBIZ PRO ${orderCode}`;
+  const subject = `[VektorBiz Pro] Xác nhận thanh toán ${memo} (${planName} - ${formatVnd(amount)})`;
+  const body = buildProReceiptTemplate(orderCode, planType, amount);
+  return `mailto:support@ecosy.pro?cc=lehongduc.08082002@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function updateProModalContent() {
   const qrImg = document.getElementById('proModalQr');
   const payAmountText = document.getElementById('payAmountText');
   const payMemoText = document.getElementById('payMemoText');
+  const emailBtn = document.getElementById('btnSendReceiptEmail');
 
   const memo = `VEKTORBIZ PRO ${state.orderCode}`;
   if (payAmountText) payAmountText.innerText = formatVnd(state.currentPlanAmount);
@@ -346,6 +370,15 @@ function updateProModalContent() {
 
   const qrUrl = `https://img.vietqr.io/image/MB-0363936912-compact2.png?amount=${state.currentPlanAmount}&addInfo=${encodeURIComponent(memo)}`;
   if (qrImg) qrImg.src = qrUrl;
+
+  if (emailBtn) {
+    emailBtn.href = buildProReceiptMailto(state.orderCode, state.currentPlan, state.currentPlanAmount);
+  }
+}
+
+function copyReceiptTemplate() {
+  const template = buildProReceiptTemplate(state.orderCode, state.currentPlan, state.currentPlanAmount);
+  copyText(template, 'mẫu xác nhận biên lai chuyển khoản');
 }
 
 function copyAmount() {
@@ -1432,6 +1465,8 @@ if (typeof module !== 'undefined' && module.exports) {
     verifyProKey,
     numberToVietnameseWords,
     calculateInstallments,
-    buildContractPaymentMemo
+    buildContractPaymentMemo,
+    buildProReceiptTemplate,
+    buildProReceiptMailto
   };
 }

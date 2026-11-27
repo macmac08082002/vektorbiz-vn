@@ -70,9 +70,10 @@ def test_files_and_assetsignore() -> bool:
 
     with open(os.path.join(PROJECT_DIR, ".assetsignore"), "r", encoding="utf-8") as f:
         ai = f.read()
-    for blocked in ("wrangler.jsonc", "verify_vektorbiz.py", "DEPLOY_PLAN.md", ".git*"):
+    for blocked in ("wrangler.jsonc", "verify_vektorbiz.py", "DEPLOY_PLAN.md", ".git*", "scripts"):
         assert blocked in ai, f".assetsignore missing blocked entry: {blocked}"
-    log(".assetsignore security rules verified", "PASS")
+    assert os.path.isfile(os.path.join(PROJECT_DIR, "scripts", "issue_pro_key.py")), "Missing scripts/issue_pro_key.py"
+    log(".assetsignore security rules & scripts/issue_pro_key.py verified", "PASS")
     return True
 
 
@@ -135,13 +136,23 @@ def test_source_code_integrity() -> bool:
     assert "Tạo miễn phí tại" in html, "Missing viral QuickQR footer"
     log("Quick VietQR Standee markup verified", "PASS")
 
-    # 4. Pro Modal MBBank 0363936912 Honesty & Security Patch
+    # 4. Pro Modal MBBank 0363936912 Honesty, No Internal Bot Leak & Security Patch
     assert "0363936912" in html and "MBBank" in html, "Missing MBBank 0363936912 in index.html"
     assert "Xác thực tự động qua NAPAS 247" in html, "Missing honest NAPAS account holder status"
+    for fname, content in (("index.html", html), ("styles.css", css), ("app.js", js)):
+        assert "cdudu_bot" not in content.lower(), f"CRITICAL SECURITY LEAK: internal bot handle found in {fname}!"
+    for support_marker in (
+        "support@ecosy.pro",
+        "lehongduc.08082002@gmail.com",
+        "https://ecosy.pro/support",
+        'id="btnSendReceiptEmail"',
+        "copyReceiptTemplate()",
+    ):
+        assert support_marker in html, f"Missing Ecosy Studio support/receipt funnel element: {support_marker}"
     assert "rawKey.length >= 12" not in js, "CRITICAL: Old Pro Key length>=12 backdoor still present!"
     assert "rawKey.startsWith('VBZ-PRO-')" not in js, "CRITICAL: Weak Pro Key prefix check still present!"
     assert "verifyProKey" in js and "computeProKeyChecksum" in js, "Missing checksummed verifyProKey in app.js"
-    log("MBBank 0363936912 integrity & Pro Key backdoor removal verified", "PASS")
+    log("MBBank 0363936912 integrity, 0 internal bot leak, email receipt funnel & Pro Key security verified", "PASS")
 
     # 5. CSS responsive & isolated print checks
     assert "@media print" in css, "Missing @media print"
@@ -212,13 +223,48 @@ assert.strictEqual(app.buildContractPaymentMemo('deposit', 'HD-2026-4082'), 'TAM
 assert.strictEqual(app.buildContractPaymentMemo('final', 'HD-2026-4082'), 'TAT TOAN HD20264082');
 assert.strictEqual(app.buildContractPaymentMemo('full', 'HD-2026-4082'), 'THANH TOAN HD20264082');
 
+// 5. Pro receipt email funnel helpers
+const mailto = app.buildProReceiptMailto('VBZ4821', 'month', 49000);
+assert.ok(mailto.startsWith('mailto:support@ecosy.pro?cc=lehongduc.08082002@gmail.com&subject='), 'Mailto format invalid');
+assert.ok(mailto.includes('VEKTORBIZ%20PRO%20VBZ4821'), 'Mailto missing order code');
+const tpl = app.buildProReceiptTemplate('VBZ4821', 'life', 99000);
+assert.ok(tpl.includes('VEKTORBIZ PRO VBZ4821') && tpl.includes('0363936912'), 'Receipt template missing fields');
+
 console.log('NODE_UNIT_TESTS_OK');
 """
     proc = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=False)
     if proc.returncode != 0 or "NODE_UNIT_TESTS_OK" not in proc.stdout:
         log(f"Node.js unit tests failed (rc={proc.returncode}): {proc.stderr or proc.stdout}", "FAIL")
         return False
-    log("Node.js unit tests PASSED (verifyProKey security, numberToVietnameseWords, installments, memo)", "PASS")
+
+    # 6. Cross-verify Python scripts/issue_pro_key.py bit-for-bit parity with Node app.js verifyProKey()
+    issuer_script = os.path.join(PROJECT_DIR, "scripts", "issue_pro_key.py")
+    py_proc = subprocess.run(
+        [sys.executable, issuer_script, "--code", "2026", "--count", "3", "--json"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if py_proc.returncode != 0:
+        log(f"issue_pro_key.py execution failed: {py_proc.stderr}", "FAIL")
+        return False
+    issued = json.loads(py_proc.stdout)
+    assert issued.get("ok") is True and len(issued.get("keys", [])) == 3
+    keys_json = json.dumps(issued["keys"])
+    parity_js = f"""
+const assert = require('assert');
+const app = require('{app_js_path}');
+const keys = {keys_json};
+for (const k of keys) {{
+  assert.strictEqual(app.verifyProKey(k), true, 'JS verifyProKey rejected Python-issued key: ' + k);
+}}
+console.log('PY_JS_PARITY_OK:' + keys[0]);
+"""
+    p_proc = subprocess.run(["node", "-e", parity_js], capture_output=True, text=True, check=False)
+    if p_proc.returncode != 0 or "PY_JS_PARITY_OK:" not in p_proc.stdout:
+        log(f"Python <-> JS Pro Key parity failed: {p_proc.stderr or p_proc.stdout}", "FAIL")
+        return False
+    log(f"Node.js unit tests & Python<->JS Pro Key parity PASSED ({p_proc.stdout.strip()})", "PASS")
     return True
 
 

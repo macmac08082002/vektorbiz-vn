@@ -14,9 +14,20 @@ Nền tảng FinTech & Legal-Tech B2B cho Freelancer, Agency và SME tại Việ
 4. **Tra cứu Hàng loạt & Xuất CSV chuẩn Excel UTF-8:** Truy vấn đồng thời nhiều MST và xuất file CSV không lỗi phông tiếng Việt.
 5. **Tạo mã VietQR Cá nhân / Cửa hàng & Standee để bàn:** Miễn phí cho 50+ ngân hàng NAPAS 247.
 
-## Kiểm thử & Triển khai
+## Kiểm thử, Cấp Pro Key & Triển khai
 
 ```bash
+# Chạy kiểm thử toàn diện
 python verify_vektorbiz.py
+
+# Sinh Pro Key hợp lệ theo mã đơn hàng (khớp 100% checksum verifyProKey trong app.js)
+python scripts/issue_pro_key.py --order VBZ4821 --json
+
+# Triển khai lên Cloudflare Workers
 npx wrangler deploy
 ```
+
+## Hỗ trợ & Thanh toán Pro
+
+- Email hỗ trợ chính thức: `support@ecosy.pro` / `lehongduc.08082002@gmail.com`
+- Trang hỗ trợ: https://ecosy.pro/support

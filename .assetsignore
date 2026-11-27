@@ -1,6 +1,8 @@
 .git*
 .wrangler
 node_modules
+scripts
+scripts/**
 *.py
 *.pyc
 __pycache__

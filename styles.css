@@ -2305,6 +2305,54 @@ body.is-pro .free-watermark {
   gap: 0.25rem;
 }
 
+.receipt-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.btn-receipt-email,
+.btn-receipt-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-receipt-email {
+  background: var(--indigo);
+  color: #ffffff;
+  border: 1px solid var(--indigo);
+}
+
+.btn-receipt-email:hover {
+  background: var(--indigo-hover);
+  border-color: var(--indigo-hover);
+}
+
+.btn-receipt-copy {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-receipt-copy:hover {
+  background: var(--bg-muted);
+}
+
+.btn-receipt-email:active,
+.btn-receipt-copy:active {
+  transform: scale(0.98);
+}
+
 .key-activation-box {
   border-top: 1px dashed var(--border-strong);
   padding-top: 1rem;
@@ -2335,8 +2383,25 @@ body.is-pro .free-watermark {
 .key-support-text {
   font-size: 0.76rem;
   color: var(--ink-muted);
-  margin-top: 0.55rem;
+  margin-top: 0.6rem;
   text-align: center;
+  line-height: 1.55;
+}
+
+.support-link {
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.support-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .receipt-actions-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ============================================================

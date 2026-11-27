@@ -1324,9 +1324,50 @@
 
         <div class="qr-instruction-box">
           <p>1. Mở ứng dụng ngân hàng bất kỳ, quét mã VietQR để điền tự động đúng số tiền và nội dung chuyển khoản.</p>
-          <p>2. Sau khi chuyển khoản, bấm nút bên dưới để gửi biên lai về <strong>support@ecosy.pro</strong> (hoặc <strong>lehongduc.08082002@gmail.com</strong>) kèm mã đơn để nhận Pro Key kích hoạt ngay.</p>
+          <p>2. Sau khi chuyển khoản, nhập Zalo/Email ngay bên dưới và bấm <strong>Gửi xác nhận thanh toán</strong> để nhận Pro Key trực tiếp — không cần mở ứng dụng Email.</p>
         </div>
 
+        <div class="direct-receipt-card" id="directReceiptCard">
+          <div class="direct-receipt-header">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Xác nhận đã chuyển khoản trực tiếp (nhận Pro Key nhanh)</span>
+          </div>
+
+          <input type="text" id="receiptWebsiteTrap" name="website" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="direct-receipt-grid">
+            <div class="direct-receipt-field">
+              <label for="receiptContactInput">Zalo hoặc Email nhận Pro Key <span class="req-star">*</span></label>
+              <input type="text" id="receiptContactInput" placeholder="VD: Zalo 09xx... hoặc ten@congty.vn" oninput="clearReceiptSubmitError()">
+            </div>
+            <div class="direct-receipt-field">
+              <label for="receiptTransferRefInput">Mã giao dịch ngân hàng <span class="opt-label">(Tùy chọn)</span></label>
+              <input type="text" id="receiptTransferRefInput" class="mono-input" placeholder="VD: FT26332... hoặc 6 số cuối GD">
+            </div>
+          </div>
+
+          <div id="receiptSubmitError" class="receipt-error-box" role="alert" style="display: none;"></div>
+
+          <div id="receiptSubmitSuccess" class="receipt-success-card" role="status" aria-live="polite" style="display: none;">
+            <div class="receipt-success-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <strong>Đã ghi nhận xác nhận chuyển khoản thành công</strong>
+            </div>
+            <p class="receipt-success-desc">Mã yêu cầu của bạn đã được lưu trực tiếp. Pro Key sẽ được gửi tới <strong id="receiptSuccessContact"></strong> sau khi đối soát giao dịch.</p>
+            <div class="receipt-ticket-row">
+              <span class="receipt-ticket-label">Mã theo dõi:</span>
+              <span id="receiptSuccessTicket" class="receipt-ticket-code mono-text tabular-nums">VBZ-REQ-0000</span>
+              <button type="button" class="btn-copy-chip" onclick="copyReceiptTicketId()">Copy mã</button>
+            </div>
+          </div>
+
+          <button type="button" id="btnSubmitBizReceipt" class="btn-receipt-direct" onclick="submitBizReceipt()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            <span id="btnSubmitBizReceiptText">Gửi xác nhận thanh toán</span>
+          </button>
+        </div>
+
+        <p class="receipt-fallback-label">Phương án dự phòng (gửi thủ công nếu cần đính kèm ảnh biên lai):</p>
         <div class="receipt-actions-row">
           <a id="btnSendReceiptEmail" class="btn-receipt-email" href="mailto:support@ecosy.pro">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>

@@ -2305,11 +2305,168 @@ body.is-pro .free-watermark {
   gap: 0.25rem;
 }
 
+.direct-receipt-card {
+  margin-top: 0.8rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--emerald-border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  position: relative;
+}
+
+.direct-receipt-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 0.65rem;
+}
+
+.honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.direct-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.direct-receipt-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 0.28rem;
+}
+
+.req-star {
+  color: var(--danger);
+}
+
+.direct-receipt-field input {
+  width: 100%;
+  font-size: 0.84rem;
+}
+
+.btn-receipt-direct {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 9px;
+  border: 1px solid var(--emerald);
+  background: var(--emerald);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-receipt-direct:hover:not(:disabled) {
+  background: var(--emerald-hover);
+  border-color: var(--emerald-hover);
+}
+
+.btn-receipt-direct:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-receipt-direct:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-receipt-direct:focus-visible,
+.btn-receipt-email:focus-visible,
+.btn-receipt-copy:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.receipt-error-box {
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: #991b1b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.receipt-success-card {
+  margin-bottom: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid var(--emerald-border);
+  background: var(--emerald-soft);
+  color: #065f46;
+}
+
+.receipt-success-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.receipt-success-desc {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #064e3b;
+  margin-bottom: 0.5rem;
+}
+
+.receipt-ticket-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid var(--emerald-border);
+  border-radius: 7px;
+  padding: 0.35rem 0.55rem;
+}
+
+.receipt-ticket-label {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.receipt-ticket-code {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #047857;
+  margin-right: auto;
+}
+
+.receipt-fallback-label {
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .receipt-actions-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.55rem;
-  margin-top: 0.75rem;
 }
 
 .btn-receipt-email,
@@ -2318,24 +2475,24 @@ body.is-pro .free-watermark {
   align-items: center;
   justify-content: center;
   gap: 0.42rem;
-  padding: 0.58rem 0.85rem;
+  padding: 0.54rem 0.8rem;
   border-radius: 9px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-receipt-email {
-  background: var(--indigo);
-  color: #ffffff;
-  border: 1px solid var(--indigo);
+  background: var(--bg-surface);
+  color: var(--indigo);
+  border: 1px solid var(--indigo-border);
 }
 
 .btn-receipt-email:hover {
-  background: var(--indigo-hover);
-  border-color: var(--indigo-hover);
+  background: var(--indigo-soft);
+  border-color: var(--indigo);
 }
 
 .btn-receipt-copy {
@@ -2399,8 +2556,13 @@ body.is-pro .free-watermark {
 }
 
 @media (max-width: 560px) {
+  .direct-receipt-grid,
   .receipt-actions-row {
     grid-template-columns: 1fr;
+  }
+
+  .direct-receipt-field input {
+    font-size: 16px;
   }
 }
 

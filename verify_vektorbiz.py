@@ -147,8 +147,14 @@ def test_source_code_integrity() -> bool:
         "https://ecosy.pro/support",
         'id="btnSendReceiptEmail"',
         "copyReceiptTemplate()",
+        'id="btnSubmitBizReceipt"',
+        'id="receiptContactInput"',
+        'id="receiptTransferRefInput"',
+        'id="receiptSubmitSuccess"',
+        "submitBizReceipt()",
     ):
         assert support_marker in html, f"Missing Ecosy Studio support/receipt funnel element: {support_marker}"
+    assert "https://api.ecosy.pro/v1/intake/biz-receipt" in js, "Missing live intake endpoint in app.js"
     assert "rawKey.length >= 12" not in js, "CRITICAL: Old Pro Key length>=12 backdoor still present!"
     assert "rawKey.startsWith('VBZ-PRO-')" not in js, "CRITICAL: Weak Pro Key prefix check still present!"
     assert "verifyProKey" in js and "computeProKeyChecksum" in js, "Missing checksummed verifyProKey in app.js"
@@ -229,6 +235,13 @@ assert.ok(mailto.startsWith('mailto:support@ecosy.pro?cc=lehongduc.08082002@gmai
 assert.ok(mailto.includes('VEKTORBIZ%20PRO%20VBZ4821'), 'Mailto missing order code');
 const tpl = app.buildProReceiptTemplate('VBZ4821', 'life', 99000);
 assert.ok(tpl.includes('VEKTORBIZ PRO VBZ4821') && tpl.includes('0363936912'), 'Receipt template missing fields');
+const livePayload = app.buildBizReceiptPayload('vbz4821', 'life', 99000, ' 0909123456 ', ' FT123 ', '');
+assert.strictEqual(livePayload.orderCode, 'VBZ4821');
+assert.strictEqual(livePayload.plan, 'life');
+assert.strictEqual(livePayload.amountVnd, 99000);
+assert.strictEqual(livePayload.customerContact, '0909123456');
+assert.strictEqual(livePayload.transferRef, 'FT123');
+assert.strictEqual(livePayload.website, '');
 
 console.log('NODE_UNIT_TESTS_OK');
 """

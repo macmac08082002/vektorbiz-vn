@@ -6,6 +6,7 @@
 
 const PARTY_B_STORAGE_KEY = 'vektorbiz_party_b_profile_v2';
 const PRO_KEY_STORAGE_KEY = 'vektorbiz_pro_key_v2';
+const INTAKE_BIZ_RECEIPT_ENDPOINT = 'https://api.ecosy.pro/v1/intake/biz-receipt';
 
 const state = {
   isPro: false,
@@ -13,6 +14,8 @@ const state = {
   currentPlan: 'month',
   currentPlanAmount: 49000,
   orderCode: 'VBZ' + Math.floor(1000 + Math.random() * 9000),
+  lastReceiptTicketId: '',
+  submittingReceipt: false,
   contractMode: 'service',
   contractQrModeManuallySet: false,
   banksList: [],
@@ -356,6 +359,112 @@ function buildProReceiptMailto(orderCode, planType, amount) {
   const subject = `[VektorBiz Pro] Xác nhận thanh toán ${memo} (${planName} - ${formatVnd(amount)})`;
   const body = buildProReceiptTemplate(orderCode, planType, amount);
   return `mailto:support@ecosy.pro?cc=lehongduc.08082002@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function buildBizReceiptPayload(orderCode, planType, amountVnd, customerContact, transferRef, website) {
+  return {
+    orderCode: String(orderCode || '').trim().toUpperCase(),
+    plan: planType === 'life' ? 'life' : 'month',
+    amountVnd: planType === 'life' ? 99000 : Number(amountVnd) === 99000 ? 99000 : 49000,
+    customerContact: String(customerContact || '').trim(),
+    transferRef: String(transferRef || '').trim(),
+    website: String(website || '')
+  };
+}
+
+function clearReceiptSubmitError() {
+  const errBox = document.getElementById('receiptSubmitError');
+  if (errBox) {
+    errBox.style.display = 'none';
+    errBox.innerText = '';
+  }
+}
+
+function copyReceiptTicketId() {
+  if (!state.lastReceiptTicketId) return;
+  copyText(state.lastReceiptTicketId, 'mã theo dõi thanh toán');
+}
+
+async function submitBizReceipt() {
+  if (state.submittingReceipt) return;
+  const contactInput = document.getElementById('receiptContactInput');
+  const refInput = document.getElementById('receiptTransferRefInput');
+  const trapInput = document.getElementById('receiptWebsiteTrap');
+  const errBox = document.getElementById('receiptSubmitError');
+  const successBox = document.getElementById('receiptSubmitSuccess');
+  const btn = document.getElementById('btnSubmitBizReceipt');
+  const btnText = document.getElementById('btnSubmitBizReceiptText');
+
+  const contact = (contactInput?.value || '').trim();
+  const transferRef = (refInput?.value || '').trim();
+  const trap = trapInput?.value || '';
+
+  clearReceiptSubmitError();
+
+  if (contact.length < 3) {
+    if (errBox) {
+      errBox.innerText = 'Vui lòng nhập số Zalo hoặc Email nhận Pro Key (tối thiểu 3 ký tự).';
+      errBox.style.display = 'block';
+    }
+    contactInput?.focus();
+    return;
+  }
+
+  state.submittingReceipt = true;
+  if (btn) btn.disabled = true;
+  if (btnText) btnText.innerText = 'Đang gửi xác nhận...';
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
+  try {
+    const payload = buildBizReceiptPayload(
+      state.orderCode,
+      state.currentPlan,
+      state.currentPlanAmount,
+      contact,
+      transferRef,
+      trap
+    );
+
+    const res = await fetch(INTAKE_BIZ_RECEIPT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    });
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok || !json.ticketId) {
+      throw new Error(json.error || `Cổng xác nhận trả lỗi HTTP ${res.status}. Vui lòng thử lại.`);
+    }
+
+    state.lastReceiptTicketId = json.ticketId;
+    const ticketEl = document.getElementById('receiptSuccessTicket');
+    const contactEl = document.getElementById('receiptSuccessContact');
+    if (ticketEl) ticketEl.innerText = json.ticketId;
+    if (contactEl) contactEl.innerText = contact;
+    if (successBox) successBox.style.display = 'block';
+    showToast(`Đã gửi xác nhận thanh toán (${json.ticketId}).`, 'success');
+  } catch (err) {
+    const msg =
+      err && err.name === 'AbortError'
+        ? 'Kết nối quá thời gian chờ (15 giây). Vui lòng thử lại hoặc sao chép mẫu xác nhận bên dưới.'
+        : (err && err.message) || 'Không thể kết nối cổng xác nhận. Vui lòng thử lại hoặc dùng nút Email/Sao chép bên dưới.';
+    if (errBox) {
+      errBox.innerText = msg;
+      errBox.style.display = 'block';
+    }
+    showToast('Gửi xác nhận chưa thành công. Vui lòng thử lại.', 'error');
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+    state.submittingReceipt = false;
+    if (btn) btn.disabled = false;
+    if (btnText) btnText.innerText = 'Gửi xác nhận thanh toán';
+  }
 }
 
 function updateProModalContent() {
@@ -1467,6 +1576,7 @@ if (typeof module !== 'undefined' && module.exports) {
     calculateInstallments,
     buildContractPaymentMemo,
     buildProReceiptTemplate,
-    buildProReceiptMailto
+    buildProReceiptMailto,
+    buildBizReceiptPayload
   };
 }

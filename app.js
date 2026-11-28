@@ -211,12 +211,50 @@ if (typeof document !== 'undefined') {
   });
 }
 
-function handleInitialHash() {
-  const hash = (window.location.hash || '').replace('#', '').trim();
-  const validTabs = ['tax', 'quote', 'contract', 'batch', 'quickqr'];
-  if (validTabs.includes(hash)) {
-    switchTab(hash);
+function resolveHashRoute(rawHash) {
+  const clean = String(rawHash || '').replace(/^#/, '').trim().toLowerCase();
+  if (clean === 'acceptance' || clean === 'bien-ban-nghiem-thu') {
+    return { tab: 'contract', contractMode: 'acceptance' };
   }
+  const validTabs = ['tax', 'quote', 'contract', 'batch', 'quickqr'];
+  if (validTabs.includes(clean)) {
+    return { tab: clean, contractMode: clean === 'contract' ? 'service' : null };
+  }
+  return { tab: null, contractMode: null };
+}
+
+function handleInitialHash() {
+  const route = resolveHashRoute(window.location.hash);
+  if (route.tab) {
+    switchTab(route.tab);
+    if (route.tab === 'contract' && route.contractMode) {
+      setContractMode(route.contractMode);
+    }
+  }
+  if (typeof window !== 'undefined' && window.location && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    const mst = (params.get('mst') || '').replace(/[^0-9-]/g, '').trim();
+    if (mst.length >= 10) {
+      switchTab('tax');
+      const input = document.getElementById('taxInput');
+      if (input) {
+        input.value = mst;
+        lookupTaxCode();
+      }
+    }
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => {
+    const route = resolveHashRoute(window.location.hash);
+    if (route.tab) {
+      switchTab(route.tab);
+      if (route.tab === 'contract' && route.contractMode) {
+        setContractMode(route.contractMode);
+      }
+    }
+  });
 }
 
 // ============================================================
@@ -1577,6 +1615,7 @@ if (typeof module !== 'undefined' && module.exports) {
     buildContractPaymentMemo,
     buildProReceiptTemplate,
     buildProReceiptMailto,
-    buildBizReceiptPayload
+    buildBizReceiptPayload,
+    resolveHashRoute
   };
 }

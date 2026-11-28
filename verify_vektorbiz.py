@@ -77,16 +77,29 @@ def test_files_and_assetsignore() -> bool:
     return True
 
 
+SEO_PAGES = (
+    "tra-cuu-ma-so-thue/index.html",
+    "mau-hop-dong-dich-vu/index.html",
+    "bien-ban-nghiem-thu/index.html",
+    "tao-ma-vietqr/index.html",
+)
+
+
 def test_zero_emoji() -> bool:
-    for fname in ("index.html", "styles.css", "app.js"):
+    targets = ("index.html", "styles.css", "app.js") + SEO_PAGES
+    for fname in targets:
         fpath = os.path.join(PROJECT_DIR, fname)
+        assert os.path.isfile(fpath), f"Missing target file: {fname}"
         with open(fpath, "r", encoding="utf-8") as f:
             for lineno, line in enumerate(f, start=1):
                 m = EMOJI_RE.search(line)
                 if m:
                     log(f"Emoji detected in {fname}:{lineno}: {repr(m.group(0))} | {line.strip()[:80]}", "FAIL")
                     return False
-    log("Zero-emoji inspection PASSED across index.html, styles.css, app.js (0 hits)", "PASS")
+                if "cdudu_bot" in line.lower():
+                    log(f"CRITICAL SECURITY LEAK: internal bot handle found in {fname}:{lineno}", "FAIL")
+                    return False
+    log(f"Zero-emoji & zero-bot-leak inspection PASSED across {len(targets)} files (0 hits)", "PASS")
     return True
 
 
@@ -166,10 +179,25 @@ def test_source_code_integrity() -> bool:
     assert "overflow-x: hidden" in css, "Missing overflow-x hidden guard"
     log("styles.css responsive & isolated A4 print rules verified", "PASS")
 
-    # 6. robots.txt & sitemap.xml
+    # 6. robots.txt, sitemap.xml & 4 Vietnamese SEO landing pages
     assert "User-agent: *" in robots and "sitemap.xml" in robots, "Invalid robots.txt"
     assert "<urlset" in sitemap and "https://biz.ecosy.pro/#contract" in sitemap, "Missing #contract in sitemap.xml"
-    log("robots.txt & sitemap.xml verified", "PASS")
+    for slug in (
+        "tra-cuu-ma-so-thue",
+        "mau-hop-dong-dich-vu",
+        "bien-ban-nghiem-thu",
+        "tao-ma-vietqr",
+    ):
+        expected_url = f"https://biz.ecosy.pro/{slug}/"
+        assert expected_url in sitemap, f"Missing SEO URL in sitemap.xml: {expected_url}"
+        page_path = os.path.join(PROJECT_DIR, slug, "index.html")
+        with open(page_path, "r", encoding="utf-8") as sf:
+            page_html = sf.read()
+        assert f'rel="canonical" href="{expected_url}"' in page_html, f"Missing canonical in {slug}/index.html"
+        assert '"@type": "FAQPage"' in page_html, f"Missing JSON-LD FAQPage in {slug}/index.html"
+        assert '"@type": "SoftwareApplication"' in page_html, f"Missing JSON-LD SoftwareApplication in {slug}/index.html"
+        assert f'href="/{slug}/"' in html, f"Missing footer internal link to /{slug}/ in index.html"
+    log("robots.txt, sitemap.xml & 4 Vietnamese SEO landing pages verified", "PASS")
     return True
 
 
@@ -242,6 +270,15 @@ assert.strictEqual(livePayload.amountVnd, 99000);
 assert.strictEqual(livePayload.customerContact, '0909123456');
 assert.strictEqual(livePayload.transferRef, 'FT123');
 assert.strictEqual(livePayload.website, '');
+
+// 6. Hash route resolver (including #acceptance -> contract/acceptance mode)
+const accRoute = app.resolveHashRoute('#acceptance');
+assert.strictEqual(accRoute.tab, 'contract');
+assert.strictEqual(accRoute.contractMode, 'acceptance');
+const taxRoute = app.resolveHashRoute('#tax');
+assert.strictEqual(taxRoute.tab, 'tax');
+const qrRoute = app.resolveHashRoute('#quickqr');
+assert.strictEqual(qrRoute.tab, 'quickqr');
 
 console.log('NODE_UNIT_TESTS_OK');
 """
@@ -330,13 +367,23 @@ def test_local_http_serving() -> bool:
     t.start()
     base = f"http://127.0.0.1:{port}"
     try:
-        for path in ("/", "/styles.css", "/app.js", "/robots.txt", "/sitemap.xml"):
+        for path in (
+            "/",
+            "/styles.css",
+            "/app.js",
+            "/robots.txt",
+            "/sitemap.xml",
+            "/tra-cuu-ma-so-thue/",
+            "/mau-hop-dong-dich-vu/",
+            "/bien-ban-nghiem-thu/",
+            "/tao-ma-vietqr/",
+        ):
             with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
                 assert r.status == 200, f"{path} returned {r.status}"
                 body = r.read().decode("utf-8")
                 if path == "/":
                     assert "tab-contract" in body and "VektorBiz VN" in body
-        log("Local HTTP serving verified (200 OK for /, /styles.css, /app.js, /robots.txt, /sitemap.xml)", "PASS")
+        log("Local HTTP serving verified (200 OK for root, assets, sitemap & 4 SEO landing pages)", "PASS")
         return True
     except Exception as e:
         log(f"Local HTTP serving failed: {e}", "FAIL")
